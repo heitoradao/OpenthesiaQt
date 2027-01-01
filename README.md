@@ -1,3 +1,6 @@
+<img width="2128" height="1468" alt="QascadeNotes - frog theme" src="https://github.com/user-attachments/assets/b72658e4-4eff-4f01-afc9-6b6c309e2f32" />
+
+
 # OpenthesiaQt
 
 A prototype / MVP clone of Openthesia built with **C++17, Qt6 Widgets** and a `QGraphicsView` scene made of
