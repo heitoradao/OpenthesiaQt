@@ -171,7 +171,9 @@ bool MidiFile::parse(const QByteArray &data, MidiSong &song, QString *error) {
         }
     }
     auto toSeconds = [&](uint64_t tick) {
-        if (smpte) return double(tick) / smpteTicksPerSec;
+        if (smpte) {
+            return double(tick) / smpteTicksPerSec;
+        }
         auto it = std::upper_bound(tempos.begin(), tempos.end(), tick, [](uint64_t t, const Tempo &x) { return t < x.tick; });
         --it;
         return it->startSec + double(tick - it->tick) * it->microsPerQuarter / 1e6 / division;
@@ -210,11 +212,15 @@ bool MidiFile::parse(const QByteArray &data, MidiSong &song, QString *error) {
         }
     }
     for (NoteEvent &n : song.notes)
-        if (n.duration < 0) n.duration = std::max(0.0, song.duration - n.start);
+        if (n.duration < 0) {
+            n.duration = std::max(0.0, song.duration - n.start);
+        }
 
     std::stable_sort(song.notes.begin(), song.notes.end(),
                      [](const NoteEvent &a, const NoteEvent &b) { return a.start < b.start; });
-    for (const NoteEvent &n : song.notes) song.maxNoteDuration = std::max(song.maxNoteDuration, n.duration);
+    for (const NoteEvent &n : song.notes) {
+        song.maxNoteDuration = std::max(song.maxNoteDuration, n.duration);
+    }
     return true;
 }
 
@@ -258,7 +264,9 @@ QByteArray MidiWriter::build(const std::vector<RecordedEvent> &events) {
 bool MidiWriter::save(const QString &path, const std::vector<RecordedEvent> &events, QString *error) {
     QFile f(path);
     if (!f.open(QIODevice::WriteOnly)) {
-        if (error) *error = f.errorString();
+        if (error) {
+            *error = f.errorString();
+        }
         return false;
     }
     f.write(build(events));

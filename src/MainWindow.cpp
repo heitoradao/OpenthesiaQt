@@ -144,10 +144,11 @@ void MainWindow::onOpen() {
 }
 
 void MainWindow::onFrame() {
-    if (liveMode())
+    if (liveMode()) {
         m_scene->setLiveTime(m_liveClock.nsecsElapsed() / 1e9);
-    else
+    } else {
         m_transport.tick();
+    }
 }
 
 void MainWindow::onModeChanged() {
@@ -214,11 +215,14 @@ void MainWindow::dispatch(const ChannelEvent &e) {
 }
 
 void MainWindow::userNote(bool on, int note, int velocity) {
-    if (on)
+    if (on) {
         m_synth.noteOn(0, note, velocity);
-    else
+    } else {
         m_synth.noteOff(0, note);
-    if (note < PianoScene::kFirstNote || note > PianoScene::kLastNote) return;
+    }
+    if (note < PianoScene::kFirstNote || note > PianoScene::kLastNote) {
+        return;
+    }
 
     m_scene->setUserKey(note, on);
     if (liveMode()) {
@@ -247,10 +251,11 @@ void MainWindow::saveRecording() {
     if (path.isEmpty()) return;
     if (QFileInfo(path).suffix().isEmpty()) path += ".mid";
     QString err;
-    if (MidiWriter::save(path, m_recorder.events(), &err))
+    if (MidiWriter::save(path, m_recorder.events(), &err)) {
         statusBar()->showMessage(tr("Saved %1").arg(path), 5000);
-    else
+    } else {
         QMessageBox::warning(this, tr("Save recording"), err);
+    }
 }
 
 void MainWindow::onSettings() {
